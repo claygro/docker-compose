@@ -1,0 +1,26 @@
+version: "3.8"
+name: "main-container"
+services:
+  web:
+    image: "mero-image-from-compose"
+    container_name: "mero-node-container"
+    build:
+      dockerfile: ./Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    # environment:
+    #   DB_USER: "myuser"
+    #   DB_PORT: "5432"
+    #   DB_PASSWORD: "mypassword"
+    #   DB_NAME: "mydatabase"
+    #   DB_HOST: "db"
+    # or directly make .env file and push on docker image
+  db:
+    container_name: "mero-db-container"
+    image: postgres
+    environment:
+      POSTGRES_DB: mydatabase
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
